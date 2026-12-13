@@ -6,15 +6,10 @@ public class RelightedLighthouseEventTextHandler implements EventTextHandler<Rel
 
     private final String TEXT = """
                 The mechanism roared back to life.
-                Light pierced the fog once more,
-                spilling across the black sea like a wound reopening.
                 Far away, something answered.
-                The Keeper stood silently behind you,
-                his face hidden beneath the trembling glow.
-                For a moment,
-                the island felt safe again.
+                For a moment, the island felt safe again.
                 Then the bells began to ring beneath the water.
-                THE LIGHTHOUSE IS RELIT
+                THE LIGHTHOUSE IS STILL ALIVE
                 """;
 
     @Override
