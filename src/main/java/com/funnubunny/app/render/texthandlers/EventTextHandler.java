@@ -6,6 +6,10 @@ public interface EventTextHandler<T extends GameEvent> {
 
     String getText(T event);
 
+    default String getText() {
+        return "";
+    }
+
     default float[] position() {
         return new float[] {400, 360};
     }

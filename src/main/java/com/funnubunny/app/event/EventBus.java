@@ -1,6 +1,7 @@
 package com.funnubunny.app.event;
 
 import com.funnubunny.app.event.events.GameEvent;
+import com.funnubunny.app.event.events.RelightedLighthouseEvent;
 
 import java.util.*;
 

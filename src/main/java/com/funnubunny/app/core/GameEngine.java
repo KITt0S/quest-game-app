@@ -195,7 +195,7 @@ public class GameEngine implements GLEventListener {
         new InteractionSystem(gameStateService, worldStateService, interactionPolicyService, explorationService, commandBus, eventBus);
         new NoteSystem(commandBus, worldStateService);
         new QuestSystem(gameStateService, worldStateService, commandBus, eventBus);
-        new DialogueBoxSystem(dialogueBox, worldStateService, commandBus);
+        new DialogueBoxSystem(dialogueBox, worldStateService, commandBus, eventBus);
         new WorldStateSystem(worldState, worldStateService, commandBus);
         weatherStateSystem = new WeatherStateSystem(weatherStateService, eventBus);
         worldExplorationSystem = new WorldExplorationSystem(gameStateService, worldStateService, eventBus);

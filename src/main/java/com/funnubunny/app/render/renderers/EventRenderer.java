@@ -2,6 +2,7 @@ package com.funnubunny.app.render.renderers;
 
 import com.funnubunny.app.core.Time;
 import com.funnubunny.app.event.events.GameEvent;
+import com.funnubunny.app.event.events.RelightedLighthouseEvent;
 import com.funnubunny.app.render.texthandlers.EventTextHandler;
 import com.funnubunny.app.render.texthandlers.EventTextHandlerFactory;
 import com.funnubunny.app.render.RenderContext;
@@ -38,6 +39,11 @@ public abstract class EventRenderer<T extends GameEvent> implements Renderable {
         }
 
         if (event == null) {
+            return;
+        }
+
+        // Skip lighthouse relight to display it via dialogue box
+        if (event instanceof RelightedLighthouseEvent) {
             return;
         }
 
