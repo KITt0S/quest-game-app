@@ -18,11 +18,6 @@ void main()
         return;
     }
 
-    if (status == 2) {
-        fragColor = texture(textures[1], vTexCoord);
-        return;
-    }
-
     if (status == 1) {
         vec4 texColor = texture(textures[0], vTexCoord);
 
@@ -46,5 +41,10 @@ void main()
         vec3 finalColor = texColor.rgb + redGlow;
 
         fragColor = vec4(finalColor, texColor.a);
+        return;
+    }
+
+    if (status == 2) {
+        fragColor = texture(textures[1], vTexCoord);
     }
 }
