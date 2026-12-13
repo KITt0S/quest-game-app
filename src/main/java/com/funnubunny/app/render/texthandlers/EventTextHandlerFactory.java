@@ -4,6 +4,7 @@ import com.funnubunny.app.event.events.*;
 
 import java.util.Map;
 
+// TODO Добавить записи механизмов
 public class EventTextHandlerFactory {
     private static final Map<Class<? extends GameEvent>, EventTextHandler<? extends GameEvent>> handlers = Map.ofEntries(
             Map.entry(CollectedNoteEvent.class, new NoteCollectedEventTextHandler()),
