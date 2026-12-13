@@ -10,6 +10,8 @@ import com.funnubunny.app.entity.Lighthouse;
 import com.funnubunny.app.entity.NPC;
 import com.funnubunny.app.entity.Player;
 import com.funnubunny.app.event.EventBus;
+import com.funnubunny.app.gear.Gear;
+import com.funnubunny.app.gear.GearSystem;
 import com.funnubunny.app.graphics.*;
 import com.funnubunny.app.graphics.text.BitmapFont;
 import com.funnubunny.app.input.InputSystem;
@@ -165,14 +167,36 @@ public class GameEngine implements GLEventListener {
         notes.add(note2);
         notes.add(note3);
 
+        List<Gear> gears = new ArrayList<>();
+
+        Texture gearTexture = new Texture("/textures/gear.png");
+        Sprite gearSprite = new Sprite(gearTexture);
+
+        Gear gear1 = new Gear("This is first gear");
+        gear1.setSprite(gearSprite);
+        gear1.getTransform().setPosition(-350, 120);
+
+        Gear gear2 = new Gear("This is second gear");
+        gear2.setSprite(gearSprite);
+        gear2.getTransform().setPosition(250, -180);
+
+        Gear gear3 = new Gear("This is third gear");
+        gear3.setSprite(gearSprite);
+        gear3.getTransform().setPosition(420, 260);
+
+        gears.add(gear1);
+        gears.add(gear2);
+        gears.add(gear3);
+
         AudioManager audioManager = new AudioManager();
         audioManager.load("wind", "/audio/wind.wav");
         audioManager.load("bell", "/audio/bell.wav");
         audioManager.load("note", "/audio/note.wav");
+        audioManager.load("gear", "/audio/gear.wav");
         audioManager.load("lightkeeper", "/audio/lightkeeper.wav");
 
         GameState gameState = new GameState();
-        WorldState worldState = new WorldState(player, npc, notes, generator, lighthouse, islandScene);
+        WorldState worldState = new WorldState(player, npc, notes, gears, generator, lighthouse, islandScene);
         EventState eventState = new EventState();
         WeatherState weatherState = new WeatherState(new FogState(fogSprite), true);
 
@@ -194,6 +218,7 @@ public class GameEngine implements GLEventListener {
         cameraSystem = new CameraSystem(camera, player);
         new InteractionSystem(gameStateService, worldStateService, interactionPolicyService, explorationService, commandBus, eventBus);
         new NoteSystem(commandBus, worldStateService);
+        new GearSystem(commandBus, worldStateService);
         new QuestSystem(gameStateService, worldStateService, commandBus, eventBus);
         new DialogueBoxSystem(dialogueBox, worldStateService, commandBus, eventBus);
         new WorldStateSystem(worldState, worldStateService, commandBus);
@@ -220,6 +245,7 @@ public class GameEngine implements GLEventListener {
         renderingSystem.register(new GeneratorRenderer(gameStateService, worldStateService, generatorShader));
         renderingSystem.register(new LighthouseRenderer(gameStateService, worldStateService, lighthouseShader));
         renderingSystem.register(new NoteRenderer(gameStateService, worldStateService, spriteShader));
+        renderingSystem.register(new GearRenderer(gameStateService, worldStateService, spriteShader));
         renderingSystem.register(new IslandSceneRenderer(gameStateService, worldStateService, colorShader, treesShader));
         renderingSystem.register(new FogRenderer(gameStateService, weatherStateService, fogShader));
         renderingSystem.register(new DialogueBoxRenderer(gameStateService, dialogueBox, textRenderer));

@@ -4,6 +4,7 @@ import com.funnubunny.app.command.commands.changequeststate.ChangeQuestStateComm
 import com.funnubunny.app.command.CommandBus;
 import com.funnubunny.app.event.*;
 import com.funnubunny.app.event.events.*;
+import com.funnubunny.app.gear.Gear;
 import com.funnubunny.app.note.Note;
 import com.funnubunny.app.state.GameStateService;
 import com.funnubunny.app.state.QuestState;
@@ -20,6 +21,7 @@ public class QuestSystem {
         this.commandBus = commandBus;
         eventBus.register(InteractedWithNpcEvent.class, this::onInteractedWithNpc);
         eventBus.register(CollectedNoteEvent.class, this::onCollectedNote);
+        eventBus.register(CollectedGearEvent.class, this::onCollectedGear);
         eventBus.register(FirstNoteCollectedGameEvent.class, this::onFirstNoteCollected);
         eventBus.register(AllNotesFoundGameEvent.class, this::onAllNotesFound);
         eventBus.register(RestoredGeneratorEvent.class, this::onRestoredGenerator);
@@ -40,6 +42,21 @@ public class QuestSystem {
 
         if (allNotesCollected) {
             commandBus.dispatch(new ChangeQuestStateCommand(QuestState.FOUND_ALL_NOTES));
+        }
+    }
+
+    private void onCollectedGear(CollectedGearEvent event) {
+        boolean firstGearCollected = worldStateService.getGears().stream().filter(Gear::isCollected).count() == 1;
+
+        if (firstGearCollected) {
+            commandBus.dispatch(new ChangeQuestStateCommand(QuestState.FOUND_FIRST_GEAR));
+            return;
+        }
+
+        boolean allGearsCollected = worldStateService.getGears().stream().allMatch(Gear::isCollected);
+
+        if (allGearsCollected) {
+            commandBus.dispatch(new ChangeQuestStateCommand(QuestState.FOUND_ALL_GEARS));
         }
     }
 

@@ -13,7 +13,7 @@ public class GeneratorBehaviourSystem {
     }
 
     private void onQuestStateChanged(QuestStateChangedEvent event) {
-        if (event.getQuestState() != QuestState.FOUND_ALL_NOTES) {
+        if (event.getQuestState() != QuestState.FOUND_ALL_GEARS) {
             return;
         }
 

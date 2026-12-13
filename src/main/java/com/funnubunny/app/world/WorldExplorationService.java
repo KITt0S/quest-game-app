@@ -3,6 +3,7 @@ package com.funnubunny.app.world;
 import com.funnubunny.app.entity.Generator;
 import com.funnubunny.app.entity.NPC;
 import com.funnubunny.app.entity.Player;
+import com.funnubunny.app.gear.Gear;
 import com.funnubunny.app.note.Note;
 import com.funnubunny.app.state.WorldStateService;
 
@@ -49,6 +50,27 @@ public class WorldExplorationService {
                     return false;
                 })
                 .map(Note::getId)
+                .findFirst();
+    }
+
+    public Optional<Long> getNearestGearId() {
+        Player player = worldStateService.getPlayer();
+        List<Gear> gears = worldStateService.getGears();
+
+        return gears
+                .stream()
+                .filter(note -> {
+                    float distance = player.getPosition().distance(note.getPosition());
+
+                    boolean canInteract = distance < WorldExplorationConstants.INTERACTION_DISTANCE;
+
+                    if (canInteract) {
+                        return true;
+                    }
+
+                    return false;
+                })
+                .map(Gear::getId)
                 .findFirst();
     }
 

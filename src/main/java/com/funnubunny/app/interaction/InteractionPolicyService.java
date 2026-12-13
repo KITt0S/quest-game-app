@@ -1,5 +1,6 @@
 package com.funnubunny.app.interaction;
 
+import com.funnubunny.app.gear.Gear;
 import com.funnubunny.app.note.Note;
 import com.funnubunny.app.state.QuestState;
 import com.funnubunny.app.state.GameStateService;
@@ -27,7 +28,15 @@ public class InteractionPolicyService {
             return true;
         }
 
-        return gameStateService.getQuestState() == QuestState.FOUND_ALL_NOTES;
+        if (gameStateService.getQuestState() == QuestState.FOUND_ALL_NOTES) {
+            return true;
+        }
+
+        if (gameStateService.getQuestState() == QuestState.FOUND_FIRST_GEAR) {
+            return true;
+        }
+
+        return gameStateService.getQuestState() == QuestState.FOUND_ALL_GEARS;
     }
 
     public boolean canCollectNote(long noteId) {
@@ -40,8 +49,20 @@ public class InteractionPolicyService {
         return !note.isCollected();
     }
 
+    public boolean canCollectGear(long gearId) {
+        if (gameStateService.getQuestState() != QuestState.FOUND_ALL_NOTES && gameStateService.getQuestState() != QuestState.FOUND_FIRST_GEAR) {
+            return false;
+        }
+
+        Gear gear = worldStateService.getGearById(gearId);
+
+        return !gear.isCollected();
+    }
+
+
+
     public boolean canInteractWithGenerator() {
-        if (gameStateService.getQuestState() != QuestState.FOUND_ALL_NOTES) {
+        if (gameStateService.getQuestState() != QuestState.FOUND_ALL_GEARS) {
             return false;
         }
 

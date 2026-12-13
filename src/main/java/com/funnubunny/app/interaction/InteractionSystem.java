@@ -4,6 +4,7 @@ import com.funnubunny.app.command.CommandBus;
 import com.funnubunny.app.command.InteractWithNpcCommand;
 import com.funnubunny.app.command.commands.GameAnswer;
 import com.funnubunny.app.command.commands.VoidAnswer;
+import com.funnubunny.app.command.commands.collectgear.CollectGearCommand;
 import com.funnubunny.app.command.commands.collectnote.CollectNoteCommand;
 import com.funnubunny.app.command.commands.destroylighthouse.DestroyLighthouseCommand;
 import com.funnubunny.app.command.commands.fixgenerator.RestoreGeneratorCommand;
@@ -12,6 +13,7 @@ import com.funnubunny.app.command.commands.interaction.InteractionCommand;
 import com.funnubunny.app.command.commands.relightlighthouse.RelightLighthouseCommand;
 import com.funnubunny.app.event.EventBus;
 import com.funnubunny.app.event.events.*;
+import com.funnubunny.app.gear.Gear;
 import com.funnubunny.app.note.Note;
 import com.funnubunny.app.state.GameStateService;
 import com.funnubunny.app.state.QuestState;
@@ -50,6 +52,7 @@ public class InteractionSystem {
     public GameAnswer handleInteraction(InteractionCommand command) {
         handleNpcInteraction();
         handleNoteCollection();
+        handleGearCollection();
         handleRestoreGenerator();
         return new VoidAnswer();
     }
@@ -82,6 +85,22 @@ public class InteractionSystem {
             commandBus.dispatch(new CollectNoteCommand(noteId));
             Note note = worldStateService.getNoteById(noteId);
             eventBus.emit(new CollectedNoteEvent(noteId, note.getText()));
+        }
+    }
+
+    private void handleGearCollection() {
+        Optional<Long> optionalGearId = explorationService.getNearestGearId();
+
+        if (optionalGearId.isEmpty()) {
+            return;
+        }
+
+        long gearId = optionalGearId.get();
+
+        if (policyService.canCollectGear(gearId)) {
+            commandBus.dispatch(new CollectGearCommand(gearId));
+            Gear gear = worldStateService.getGearById(gearId);
+            eventBus.emit(new CollectedGearEvent(gearId, gear.getText()));
         }
     }
 
