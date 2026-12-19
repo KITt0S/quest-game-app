@@ -34,6 +34,7 @@ import com.jogamp.newt.opengl.GLWindow;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.util.FPSAnimator;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -75,6 +76,12 @@ public class GameEngine implements GLEventListener {
     }
 
     private void initializeWindow() {
+        if (!GLProfile.isAvailable(GLProfile.GL3)) {
+            showFatalError("Your graphics card or driver does not support OpenGL 3.\n"
+                    + "Please update your graphics drivers and try again.");
+            return;
+        }
+
         GLProfile profile = GLProfile.get(GLProfile.GL3);
         GLCapabilities capabilities = new GLCapabilities(profile);
         capabilities.setHardwareAccelerated(true);
@@ -86,6 +93,13 @@ public class GameEngine implements GLEventListener {
         window.setVisible(true);
         window.addGLEventListener(this);
         window.addKeyListener(input);
+    }
+
+    private void showFatalError(String message) {
+        System.err.println(message);
+        JOptionPane.showMessageDialog(
+                null, message, "The Last Lighthouse", javax.swing.JOptionPane.ERROR_MESSAGE);
+        System.exit(1);
     }
 
     @Override
