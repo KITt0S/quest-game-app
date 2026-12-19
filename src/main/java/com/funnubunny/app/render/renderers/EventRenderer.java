@@ -44,6 +44,7 @@ public abstract class EventRenderer<T extends GameEvent> implements Renderable {
 
         // Skip lighthouse relight to display it via dialogue box
         if (event instanceof RelightedLighthouseEvent) {
+            event = null;
             return;
         }
 

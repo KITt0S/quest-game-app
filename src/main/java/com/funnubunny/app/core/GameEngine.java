@@ -243,7 +243,7 @@ public class GameEngine implements GLEventListener {
         ambientSoundSystem = new AmbientSoundSystem(audioManager, weatherStateService, worldStateService);
         new SoundEffectSystem(audioManager, eventBus);
 
-        new GameResetSystem(gameStateService, worldStateService, weatherStateService, dialogueBoxService, commandBus, ambientSoundSystem);
+        new GameResetSystem(gameStateService, worldStateService, weatherStateService, dialogueBoxService, commandBus, ambientSoundSystem, eventStateService);
 
         Texture fontTexture = new Texture("/textures/font.png");
         BitmapFont bitmapFont = new BitmapFont(fontTexture);

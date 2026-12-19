@@ -7,7 +7,7 @@ import java.util.*;
 
 public class EventBus {
 
-    private final Map<Class<?>, List<EventListener<?>>> listeners = new HashMap<>();
+    private final Map<Class<?>, List<EventListener<?>>> listeners = new LinkedHashMap<>();
 
     public <T extends GameEvent> void register(Class<T> type, EventListener<T> listener) {
         listeners.computeIfAbsent(type, aClass -> new ArrayList<>()).add(listener);

@@ -13,4 +13,8 @@ public class EventStateService {
     public <T extends GameEvent> T pop(Class<T> type) {
         return eventState.pop(type);
     }
+
+    public void clear() {
+        eventState.clear();
+    }
 }

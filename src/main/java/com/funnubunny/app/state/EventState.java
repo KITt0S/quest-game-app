@@ -32,4 +32,8 @@ public class EventState {
 
         return list.removeFirst();
     }
+
+    public void clear() {
+        events.clear();
+    }
 }

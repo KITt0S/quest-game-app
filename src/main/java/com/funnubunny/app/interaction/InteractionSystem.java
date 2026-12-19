@@ -50,71 +50,74 @@ public class InteractionSystem {
     }
 
     public GameAnswer handleInteraction(InteractionCommand command) {
-        handleNpcInteraction();
-        handleNoteCollection();
-        handleGearCollection();
-        handleRestoreGenerator();
+        boolean ignored = handleNpcInteraction()
+                || handleNoteCollection()
+                || handleGearCollection()
+                || handleRestoreGenerator();
         return new VoidAnswer();
     }
 
-    private void handleNpcInteraction() {
+    private boolean handleNpcInteraction() {
         Optional<Long> optionalNpcId = explorationService.getNearestNpcId();
-
         if (optionalNpcId.isEmpty()) {
-            return;
+            return false;
         }
 
         long npcId = optionalNpcId.get();
-
-        if (policyService.canInteractWithNpc(npcId)) {
-            commandBus.dispatch(new InteractWithNpcCommand(npcId));
-            eventBus.emit(new InteractedWithNpcEvent(npcId));
+        if (!policyService.canInteractWithNpc(npcId)) {
+            return false;
         }
+
+        commandBus.dispatch(new InteractWithNpcCommand(npcId));
+        eventBus.emit(new InteractedWithNpcEvent(npcId));
+        return true;
     }
 
-    private void handleNoteCollection() {
+    private boolean handleNoteCollection() {
         Optional<Long> optionalNoteId = explorationService.getNearestNoteId();
-
         if (optionalNoteId.isEmpty()) {
-            return;
+            return false;
         }
 
         long noteId = optionalNoteId.get();
-
-        if (policyService.canCollectNote(noteId)) {
-            commandBus.dispatch(new CollectNoteCommand(noteId));
-            Note note = worldStateService.getNoteById(noteId);
-            eventBus.emit(new CollectedNoteEvent(noteId, note.getText()));
+        if (!policyService.canCollectNote(noteId)) {
+            return false;
         }
+
+        commandBus.dispatch(new CollectNoteCommand(noteId));
+        Note note = worldStateService.getNoteById(noteId);
+        eventBus.emit(new CollectedNoteEvent(noteId, note.getText()));
+        return true;
     }
 
-    private void handleGearCollection() {
+    private boolean handleGearCollection() {
         Optional<Long> optionalGearId = explorationService.getNearestGearId();
-
         if (optionalGearId.isEmpty()) {
-            return;
+            return false;
         }
 
         long gearId = optionalGearId.get();
-
-        if (policyService.canCollectGear(gearId)) {
-            commandBus.dispatch(new CollectGearCommand(gearId));
-            Gear gear = worldStateService.getGearById(gearId);
-            eventBus.emit(new CollectedGearEvent(gearId, gear.getText()));
+        if (!policyService.canCollectGear(gearId)) {
+            return false;
         }
+
+        commandBus.dispatch(new CollectGearCommand(gearId));
+        Gear gear = worldStateService.getGearById(gearId);
+        eventBus.emit(new CollectedGearEvent(gearId, gear.getText()));
+        return true;
     }
 
-    private void handleRestoreGenerator() {
+    private boolean handleRestoreGenerator() {
         if (!policyService.canInteractWithGenerator()) {
-            return;
+            return false;
         }
-
-        if (!explorationService.isNearOfGenerator()){
-            return;
+        if (!explorationService.isNearOfGenerator()) {
+            return false;
         }
 
         commandBus.dispatch(new RestoreGeneratorCommand());
         eventBus.emit(new RestoredGeneratorEvent());
+        return true;
     }
 
     private VoidAnswer handleChoiceInteraction(ChoiceInteractionCommand command) {

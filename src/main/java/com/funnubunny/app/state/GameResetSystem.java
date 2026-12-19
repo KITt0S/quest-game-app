@@ -5,6 +5,7 @@ import com.funnubunny.app.command.ResetGameCommand;
 import com.funnubunny.app.command.commands.GameAnswer;
 import com.funnubunny.app.command.commands.VoidAnswer;
 import com.funnubunny.app.dialoguebox.DialogueBoxService;
+import com.funnubunny.app.entity.Generator;
 import com.funnubunny.app.sound.AmbientSoundSystem;
 
 public class GameResetSystem {
@@ -13,13 +14,15 @@ public class GameResetSystem {
     private final WeatherStateService weatherStateService;
     private final AmbientSoundSystem ambientSoundSystem;
     private final DialogueBoxService dialogueBoxService;
+    private final EventStateService eventStateService;
 
-    public GameResetSystem(GameStateService gameStateService, WorldStateService worldStateService, WeatherStateService weatherStateService, DialogueBoxService dialogueBoxService, CommandBus commandBus, AmbientSoundSystem ambientSoundSystem) {
+    public GameResetSystem(GameStateService gameStateService, WorldStateService worldStateService, WeatherStateService weatherStateService, DialogueBoxService dialogueBoxService, CommandBus commandBus, AmbientSoundSystem ambientSoundSystem, EventStateService eventStateService) {
         this.gameStateService = gameStateService;
         this.worldStateService = worldStateService;
         this.weatherStateService = weatherStateService;
         this.dialogueBoxService = dialogueBoxService;
         this.ambientSoundSystem = ambientSoundSystem;
+        this.eventStateService = eventStateService;
         commandBus.register(ResetGameCommand.class, this::reset);
     }
 
@@ -29,6 +32,9 @@ public class GameResetSystem {
         worldStateService.getPlayer().getTransform().setPosition(0.0f, 0.0f);
         worldStateService.getNpc().getTransform().setPosition(0.0f, -150.0f);
         worldStateService.getNotes().forEach(note -> note.setCollected(false));
+        worldStateService.getGears().forEach(gear -> gear.setCollected(false));
+        worldStateService.getGenerator().setStatus(Generator.Status.OFF); // сверьте имена getGenerator()/setActive()
+        eventStateService.clear();
         worldStateService.getLighthouse().setActive(false);
         worldStateService.setBellRinging(true);
         weatherStateService.setFogStatus(FogState.Status.HALF);
