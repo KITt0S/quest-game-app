@@ -30,7 +30,10 @@ public class InteractionSystem {
     private final CommandBus commandBus;
     private final EventBus eventBus;
 
+    private long lastDeniedAt = 0;
+
     private static final float INTERACTION_DISTANCE = 80f;
+    private static final long DENIED_COOLDOWN_NANOS = 2_500_000_000L;
 
     public InteractionSystem(
             GameStateService gameStateService,
@@ -50,11 +53,48 @@ public class InteractionSystem {
     }
 
     public GameAnswer handleInteraction(InteractionCommand command) {
-        boolean ignored = handleNpcInteraction()
+        boolean acted = handleNpcInteraction()
                 || handleNoteCollection()
                 || handleGearCollection()
                 || handleRestoreGenerator();
+
+        if (!acted) {
+            emitDeniedIfNeeded();
+        }
+
         return new VoidAnswer();
+    }
+
+    private void emitDeniedIfNeeded() {
+        QuestState state = gameStateService.getQuestState();
+
+        boolean uncollectedNoteNearby = explorationService.getNearestNoteId()
+                .map(id -> !worldStateService.getNoteById(id).isCollected()).orElse(false);
+        if (uncollectedNoteNearby && state.order() == QuestState.NOT_STARTED.order()) {
+            emitDenied("Maybe I should talk to the keeper first.");
+            return;
+        }
+
+        boolean uncollectedGearNearby = explorationService.getNearestGearId()
+                .map(id -> !worldStateService.getGearById(id).isCollected()).orElse(false);
+        if (uncollectedGearNearby && state.order() < QuestState.FOUND_ALL_NOTES.order()) {
+            emitDenied("I don't know what this is for yet.");
+            return;
+        }
+
+        if (explorationService.isNearOfGenerator()
+                && state.order() < QuestState.FOUND_ALL_GEARS.order()) {
+            emitDenied("The generator is missing parts.");
+        }
+    }
+
+    private void emitDenied(String reason) {
+        long now = System.nanoTime();
+        if (now - lastDeniedAt < DENIED_COOLDOWN_NANOS) {
+            return;
+        }
+        lastDeniedAt = now;
+        eventBus.emit(new InteractionDeniedEvent(reason));
     }
 
     private boolean handleNpcInteraction() {

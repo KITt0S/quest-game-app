@@ -11,7 +11,10 @@ public class EventTextHandlerFactory {
             Map.entry(ReachedLighthouseEvent.class, new ReachedLighthouseEventTextHandler()),
             Map.entry(RelightedLighthouseEvent.class, new RelightedLighthouseEventTextHandler()),
             Map.entry(DestroyedLighthouseEvent.class, new DestroyedLighthouseEventTextHandler()),
-            Map.entry(QuestStateChangedEvent.class, new QuestStateChangedEventTextHandler()));
+            Map.entry(QuestStateChangedEvent.class, new QuestStateChangedEventTextHandler()),
+            Map.entry(InteractionDeniedEvent.class, new InteractionDeniedEventTextHandler()),
+            Map.entry(CollectedGearEvent.class, new GearCollectedEventTextHandler()),
+            Map.entry(RestoredGeneratorEvent.class, new GeneratorRestoredEventTextHandler()));
 
     @SuppressWarnings("unchecked")
     public static <T extends GameEvent> EventTextHandler<T> getHandler(Class<T> type) {
