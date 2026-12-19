@@ -1,6 +1,6 @@
 package com.funnubunny.app.event.events;
 
-public class CollectedGearEvent implements GameEvent {
+public class CollectedGearEvent implements InteractionEvent {
     private final long gearId;
     private final String text;
 
