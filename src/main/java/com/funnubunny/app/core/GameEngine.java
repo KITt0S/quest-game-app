@@ -29,6 +29,8 @@ import com.funnubunny.app.sound.AmbientSoundSystem;
 import com.funnubunny.app.sound.SoundEffectSystem;
 import com.funnubunny.app.state.*;
 import com.funnubunny.app.world.*;
+import com.jogamp.common.util.IOUtil;
+import com.jogamp.newt.NewtFactory;
 import com.jogamp.newt.event.KeyEvent;
 import com.jogamp.newt.opengl.GLWindow;
 import com.jogamp.opengl.*;
@@ -82,6 +84,11 @@ public class GameEngine implements GLEventListener {
             return;
         }
 
+        IOUtil.ClassResources icons = new IOUtil.ClassResources(
+                new String[] {"textures/promo16.png", "textures/promo32.png"},
+                GameEngine.class.getClassLoader(), GameEngine.class);
+        NewtFactory.setWindowIcons(icons);
+
         GLProfile profile = GLProfile.get(GLProfile.GL3);
         GLCapabilities capabilities = new GLCapabilities(profile);
         capabilities.setHardwareAccelerated(true);
@@ -93,6 +100,7 @@ public class GameEngine implements GLEventListener {
         window.setVisible(true);
         window.addGLEventListener(this);
         window.addKeyListener(input);
+
     }
 
     private void showFatalError(String message) {

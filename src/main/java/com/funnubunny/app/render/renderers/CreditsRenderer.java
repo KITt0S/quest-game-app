@@ -13,9 +13,10 @@ public class CreditsRenderer implements Renderable {
             "Developer",
             "FUNNUBUNNY",
             "",
-            "Sound Effects Manager and inspirer",
+            "Sound Effects Manager and Features Inspirer",
             "DENYS BOTSELIA",
             "",
+            "In memory of my father,",
             "Thank you for playing"
     };
 
