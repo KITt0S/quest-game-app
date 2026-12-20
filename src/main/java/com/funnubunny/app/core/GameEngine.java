@@ -208,6 +208,8 @@ public class GameEngine implements GLEventListener {
         audioManager.load("note", "/audio/note.wav");
         audioManager.load("gear", "/audio/gear.wav");
         audioManager.load("lightkeeper", "/audio/lightkeeper.wav");
+        audioManager.load("starter", "/audio/starter.wav");
+        audioManager.load("restored_generator", "/audio/restored_generator.wav");
 
         GameState gameState = new GameState();
         WorldState worldState = new WorldState(player, npc, notes, gears, generator, lighthouse, islandScene);
@@ -243,7 +245,7 @@ public class GameEngine implements GLEventListener {
         ambientSoundSystem = new AmbientSoundSystem(audioManager, weatherStateService, worldStateService);
         new SoundEffectSystem(audioManager, eventBus);
 
-        new GameResetSystem(gameStateService, worldStateService, weatherStateService, dialogueBoxService, commandBus, ambientSoundSystem, eventStateService);
+        new GameResetSystem(gameStateService, worldStateService, weatherStateService, dialogueBoxService, commandBus, ambientSoundSystem, eventStateService, audioManager);
 
         Texture fontTexture = new Texture("/textures/font.png");
         BitmapFont bitmapFont = new BitmapFont(fontTexture);

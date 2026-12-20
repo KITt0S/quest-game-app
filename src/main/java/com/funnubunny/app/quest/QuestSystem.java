@@ -14,16 +14,17 @@ public class QuestSystem {
     private final GameStateService gameStateService;
     private final WorldStateService worldStateService;
     private final CommandBus commandBus;
+    private final EventBus eventBus;
 
     public QuestSystem(GameStateService gameStateService, WorldStateService worldStateService, CommandBus commandBus, EventBus eventBus) {
         this.gameStateService = gameStateService;
         this.worldStateService = worldStateService;
         this.commandBus = commandBus;
+        this.eventBus = eventBus;
         eventBus.register(InteractedWithNpcEvent.class, this::onInteractedWithNpc);
         eventBus.register(CollectedNoteEvent.class, this::onCollectedNote);
         eventBus.register(CollectedGearEvent.class, this::onCollectedGear);
         eventBus.register(FirstNoteCollectedGameEvent.class, this::onFirstNoteCollected);
-        eventBus.register(AllNotesFoundGameEvent.class, this::onAllNotesFound);
         eventBus.register(RestoredGeneratorEvent.class, this::onRestoredGenerator);
         eventBus.register(ReachedLighthouseEvent.class, this::onReachedLighthouse);
         eventBus.register(RelightedLighthouseEvent.class, this::onRelightedLighthouse);
@@ -57,6 +58,7 @@ public class QuestSystem {
 
         if (allGearsCollected) {
             commandBus.dispatch(new ChangeQuestStateCommand(QuestState.FOUND_ALL_GEARS));
+            eventBus.emit(new AllGearsCollectedGameEvent());
         }
     }
 
@@ -80,9 +82,9 @@ public class QuestSystem {
         commandBus.dispatch(new ChangeQuestStateCommand(QuestState.FOUND_FIRST_NOTE));
     }
 
-    public void onAllNotesFound(AllNotesFoundGameEvent event) {
-        commandBus.dispatch(new ChangeQuestStateCommand(QuestState.FOUND_ALL_NOTES));
-    }
+//    public void onAllNotesFound(AllNotesFoundGameEvent event) {
+//        commandBus.dispatch(new ChangeQuestStateCommand(QuestState.FOUND_ALL_NOTES));
+//    }
 
     public void onReachedLighthouse(ReachedLighthouseEvent event) {
         commandBus.dispatch(new ChangeQuestStateCommand(QuestState.REACHED_LIGHTHOUSE));
