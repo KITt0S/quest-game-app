@@ -5,36 +5,32 @@ import com.funnubunny.app.event.events.GameEvent;
 
 public class DestroyedLighthouseEventTextHandler implements EventTextHandler<DestroyedLighthouseEvent> {
 
-    @Override
-    public String getText(DestroyedLighthouseEvent event) {
-        return """
+    private final String TEXT = """
                 The final strike shattered the ancient core.
-                                
                 The lighthouse trembled violently,
                 its beam collapsing into darkness for the last time.
-                                
                 The fog stopped moving.
-                                
                 The sea became silent.
-                                
                 No bells.
                 No whispers.
                 No distant lights.
-                                
-                Only the cold wind remained.
-                                
                 Behind you,
                 the Keeper fell to his knees without a word.
-                                
                 As dawn slowly touched the horizon,
                 you realized something terrifying:
-                                
                 the fog had never been trying to enter.
-                                
                 It had been trying to stay out.
-                                
                 THE LIGHTHOUSE IS DESTROYED
                 """;
+
+    @Override
+    public String getText(DestroyedLighthouseEvent event) {
+        return TEXT;
+    }
+
+    @Override
+    public String getText() {
+        return TEXT;
     }
 
     @Override

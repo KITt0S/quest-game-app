@@ -81,6 +81,7 @@ public class InputSystem {
     public void pressedEnter() {
         if (Input.isKeyPressed(KeyEvent.VK_ENTER)) {
             commandBus.dispatch(new ChangeEngineStateCommand());
+            Input.releaseKey(KeyEvent.VK_ENTER);
         }
     }
 }

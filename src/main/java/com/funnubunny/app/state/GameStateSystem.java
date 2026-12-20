@@ -28,6 +28,11 @@ public class GameStateSystem {
             return new VoidAnswer();
         }
 
+        if (gameStateService.getEngineState() == EngineState.CREDITS) {
+            gameStateService.setEngineState(EngineState.ENDING);
+            return new VoidAnswer();
+        }
+
         if (gameStateService.getEngineState() == EngineState.ENDING) {
             commandBus.dispatch(new ResetGameCommand());
             return new VoidAnswer();

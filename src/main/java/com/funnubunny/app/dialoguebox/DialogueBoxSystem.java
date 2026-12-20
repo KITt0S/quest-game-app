@@ -4,6 +4,7 @@ import com.funnubunny.app.command.*;
 import com.funnubunny.app.command.commands.*;
 import com.funnubunny.app.command.commands.nextdialogue.NextDialogueCommand;
 import com.funnubunny.app.event.EventBus;
+import com.funnubunny.app.event.events.DestroyedLighthouseEvent;
 import com.funnubunny.app.event.events.RelightedLighthouseEvent;
 import com.funnubunny.app.render.texthandlers.EventTextHandler;
 import com.funnubunny.app.render.texthandlers.EventTextHandlerFactory;
@@ -21,6 +22,7 @@ public class DialogueBoxSystem {
         commandBus.register(InteractWithNpcCommand.class, this::interactWithNpc);
         commandBus.register(NextDialogueCommand.class, this::next);
         eventBus.register(RelightedLighthouseEvent.class, this::onRelightedLighthouse);
+        eventBus.register(DestroyedLighthouseEvent.class, this::onDestroyedLighthouse);
     }
 
     private GameAnswer interactWithNpc(InteractWithNpcCommand command) {
@@ -31,6 +33,11 @@ public class DialogueBoxSystem {
 
     private void onRelightedLighthouse(RelightedLighthouseEvent event) {
         EventTextHandler<RelightedLighthouseEvent> handler = EventTextHandlerFactory.getHandler(RelightedLighthouseEvent.class);
+        dialogueBox.setLines(Arrays.stream(handler.getText().split("\n")).toList());
+    }
+
+    private void onDestroyedLighthouse(DestroyedLighthouseEvent event) {
+        EventTextHandler<DestroyedLighthouseEvent> handler = EventTextHandlerFactory.getHandler(DestroyedLighthouseEvent.class);
         dialogueBox.setLines(Arrays.stream(handler.getText().split("\n")).toList());
     }
 

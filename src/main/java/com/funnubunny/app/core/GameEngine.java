@@ -228,7 +228,7 @@ public class GameEngine implements GLEventListener {
         EventBus eventBus = new EventBus();
 
         new GameStateSystem(gameStateService, commandBus, eventBus);
-        endingSequenceSystem = new EndingSequenceSystem(gameStateService);
+        endingSequenceSystem = new EndingSequenceSystem(gameStateService, dialogueBoxService);
         new EventStateSystem(eventState, eventBus);
         inputSystem = new InputSystem(commandBus);
         cameraSystem = new CameraSystem(camera, player);
@@ -255,6 +255,7 @@ public class GameEngine implements GLEventListener {
         renderingSystem = new RenderingSystem();
 
         renderingSystem.register(new StartScreenRenderer(gameStateService, textRenderer));
+        renderingSystem.register(new CreditsRenderer(gameStateService, textRenderer));
         renderingSystem.register(new EndingScreenRenderer(gameStateService, textRenderer));
         renderingSystem.register(new PlayerRenderer(gameStateService, worldStateService, spriteShader));
         renderingSystem.register(new NpcRenderer(gameStateService, worldStateService, spriteShader));

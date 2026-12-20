@@ -15,6 +15,7 @@ public class SoundEffectSystem {
         eventBus.register(InteractedWithNpcEvent.class, this::onTalkedWithNpc);
         eventBus.register(AllGearsCollectedGameEvent.class, this::onAllGearsCollected);
         eventBus.register(RestoredGeneratorEvent.class, this::onRestoredGenerator);
+        eventBus.register(DestroyedLighthouseEvent.class, this::onDestroyedLighthouse);
     }
 
     private void onNoteCollected(CollectedNoteEvent event) {
@@ -36,5 +37,9 @@ public class SoundEffectSystem {
     private void onRestoredGenerator(RestoredGeneratorEvent event) {
         audioManager.stop("starter");
         audioManager.loop("restored_generator");
+    }
+
+    private void onDestroyedLighthouse(DestroyedLighthouseEvent event) {
+        audioManager.stop("restored_generator");
     }
 }
