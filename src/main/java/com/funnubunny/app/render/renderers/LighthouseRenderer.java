@@ -30,7 +30,7 @@ public class LighthouseRenderer extends Renderer {
         Lighthouse lighthouse = worldStateService.getLighthouse();
         shader.setUniformVec2(gl, "uPosition", lighthouse.getTransform().getPosition().x, lighthouse.getTransform().getPosition().y);
         shader.setUniformVec2(gl, "uScale", lighthouse.getWidth(), lighthouse.getHeight());
-        shader.setUniformBool(gl, "active", lighthouse.isActive());
+        shader.setUniformBool(gl, "isActive", lighthouse.isActive());
         gl.glActiveTexture(GL3.GL_TEXTURE0);
         gl.glTexParameteri(GL3.GL_TEXTURE_2D, GL3.GL_TEXTURE_MIN_FILTER, GL3.GL_LINEAR);
         gl.glTexParameteri(GL3.GL_TEXTURE_2D, GL3.GL_TEXTURE_MAG_FILTER, GL3.GL_LINEAR);

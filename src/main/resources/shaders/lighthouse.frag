@@ -4,14 +4,14 @@ in vec2 vTexCoord;
 
 out vec4 fragColor;
 
-uniform bool active;
+uniform bool isActive;
 
 uniform sampler2D textures[2];
 
 void main() {
     vec4 texColor;
 
-    if (!active) {
+    if (!isActive) {
        texColor  = texture(textures[0], vTexCoord);
     } else {
         texColor  = texture(textures[1], vTexCoord);
