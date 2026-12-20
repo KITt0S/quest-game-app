@@ -23,7 +23,7 @@ public class QuestStateChangedEventTextHandler implements EventTextHandler<Quest
 
     @Override
     public float[] position() {
-        return new float[] {1000, 680};
+        return new float[] {50, 680};
     }
 
     @Override
